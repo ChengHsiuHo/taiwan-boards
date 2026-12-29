@@ -28,12 +28,14 @@ a.card span{display:block;margin-top:6px;color:#7a6650;line-height:1.6}
 <main>
 <h1>公告欄系列</h1>
 <p>美食、展覽、週末一日遊、潛水聖地與房屋土地估值，五個公開工具一起看。</p>
-<section class="today" id="today" hidden>
+<section class="today" id="today" data-date="2026-12-29">
+<!-- today-prerender:start -->
 <h2>今日卡</h2>
-<p class="date" id="todayDate"></p>
-<a class="row" href="exhibitions/"><span class="tag">今日展覽</span><span class="name" id="todayExh"></span><span class="meta" id="todayExhMeta"></span></a>
-<a class="row" href="food/"><span class="tag">今日吃這家</span><span class="name" id="todayFood"></span><span class="meta" id="todayFoodMeta"></span></a>
-<a class="row" href="daytrip/"><span class="tag">今日行程</span><span class="route" id="todayRoute" style="margin:3px 0 0"></span></a>
+<p class="date" id="todayDate">2026 年 12 月 29 日（星期二）・每天換一組</p>
+<a class="row" href="exhibitions/"><span class="tag">今日展覽</span><span class="name" id="todayExh">TOMICA &amp; PLARAIL 交通慶典</span><span class="meta" id="todayExhMeta">台北市・中正區・國立中正紀念堂一展廳｜展期至 2027-03-01</span></a>
+<a class="row" href="food/"><span class="tag">今日吃這家</span><span class="name" id="todayFood">花滔廚房 Zaap</span><span class="meta" id="todayFoodMeta">台北市・餐廳</span></a>
+<a class="row" href="daytrip/"><span class="tag">今日行程</span><span class="route" id="todayRoute" style="margin:3px 0 0">上午先看展，中午到 <b>花滔廚房 Zaap</b> 吃飯（同縣市移動），下午慢慢逛。點這裡換一組自己的。</span></a>
+<!-- today-prerender:end -->
 </section>
 <a class="card" href="food/"><b>美食告示牌</b><span>北北基桃餐廳推薦，每週五更新，可標想去／已吃過。</span></a>
 <a class="card" href="exhibitions/"><b>全台展覽清單</b><span>全台主要美術館、博物館與大型展覽，每週一更新。</span></a>
@@ -46,6 +48,7 @@ a.card span{display:block;margin-top:6px;color:#7a6650;line-height:1.6}
   var now=new Date();
   var y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
   var iso=y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+  if(document.getElementById("today").dataset.date===iso)return;
   var seed=0; for(var i=0;i<iso.length;i++) seed=(seed*31+iso.charCodeAt(i))>>>0;
   function pick(list,salt){return list[(seed+salt)%list.length];}
   fetch("today.json").then(function(r){return r.json();}).then(function(data){
@@ -65,7 +68,7 @@ a.card span{display:block;margin-top:6px;color:#7a6650;line-height:1.6}
     var near=sameDistrict.length?"同區順路":(sameCity.length?"同縣市移動":"跨縣市移動");
     document.getElementById("todayRoute").innerHTML="上午先看展，中午到 <b></b> 吃飯（"+near+"），下午慢慢逛。點這裡換一組自己的。";
     document.querySelector("#todayRoute b").textContent=food.name;
-    document.getElementById("today").hidden=false;
+    document.getElementById("today").dataset.date=iso;
   }).catch(function(){});
 })();
 </script>
